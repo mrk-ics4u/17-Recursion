@@ -22,6 +22,10 @@ public class RecursionDemo {
      */
     public static void main(String[] args) {
 
+        System.out.println("mystery(472) = " + mystery(472));
+
+        stack(3);
+
         // a method that calls itself: base case n == 0, recursive call countdown(n - 1)
         countdown(3);
 
@@ -51,10 +55,10 @@ public class RecursionDemo {
      */
     public static void countdown(int n) {
         if (n == 0) {
-            System.out.println("Liftoff!");    // base case: stop
+            System.out.println("Liftoff!"); // base case: stop
         } else {
             System.out.println(n);
-            countdown(n - 1);                  // recursive call: a smaller problem
+            countdown(n - 1); // recursive call: a smaller problem
         }
     }
 
@@ -68,9 +72,9 @@ public class RecursionDemo {
      */
     public static int factorial(int n) {
         if (n == 1) {
-            return 1;                          // base case
+            return 1; // base case
         }
-        return n * factorial(n - 1);           // recursive case
+        return n * factorial(n - 1); // recursive case
     }
 
     /**
@@ -98,7 +102,7 @@ public class RecursionDemo {
             System.out.println("Liftoff!");
         } else {
             System.out.println(n);
-            brokenCountdown(n);                // the call isn't smaller
+            brokenCountdown(n); // the call isn't smaller
         }
     }
 
@@ -112,7 +116,21 @@ public class RecursionDemo {
         if (n <= 1) {
             return n;
         }
-        return fib(n - 1) + fib(n - 2);        // two recursive calls
+        return fib(n - 1) + fib(n - 2); // two recursive calls
+    }
+
+    public static int mystery(int n) {
+        if (n < 10) {
+            return n;
+        }
+        return n % 10 + mystery(n / 10);
+    }
+
+    public static void stack(int n) {
+        if (n > 0) {
+            stack(n - 1);
+            System.out.print(n + " ");
+        }
     }
 
 }
